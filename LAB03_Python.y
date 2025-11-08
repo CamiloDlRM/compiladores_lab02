@@ -149,15 +149,15 @@ sentencias_indentadas:
     ;
 
 condicional:
-    IF expresion COLON NEWLINE bloque %prec LOWER_THAN_ELSE
-    | IF expresion COLON NEWLINE bloque ELSE COLON NEWLINE bloque
-    | IF expresion COLON NEWLINE bloque elif_lista
-    | IF expresion COLON NEWLINE bloque elif_lista ELSE COLON NEWLINE bloque
+    IF expresion_booleana_completa COLON NEWLINE bloque %prec LOWER_THAN_ELSE
+    | IF expresion_booleana_completa COLON NEWLINE bloque ELSE COLON NEWLINE bloque
+    | IF expresion_booleana_completa COLON NEWLINE bloque elif_lista
+    | IF expresion_booleana_completa COLON NEWLINE bloque elif_lista ELSE COLON NEWLINE bloque
     ;
 
 elif_lista:
-    ELIF expresion COLON NEWLINE bloque
-    | elif_lista ELIF expresion COLON NEWLINE bloque
+    ELIF expresion_booleana_completa COLON NEWLINE bloque
+    | elif_lista ELIF expresion_booleana_completa COLON NEWLINE bloque
     ;
 
 ciclo_for:
@@ -165,7 +165,7 @@ ciclo_for:
     ;
 
 ciclo_while:
-    WHILE expresion COLON NEWLINE bloque
+    WHILE expresion_booleana_completa COLON NEWLINE bloque
     ;
 
 secuencia:
@@ -177,17 +177,31 @@ secuencia:
 
 expresion:
     expresion_aritmetica
-    | valor_booleano
     | STRING
     | lista
     | IDENTIFIER
     | llamada_funcion
+    | expresion_booleana_completa
+    ;
+
+expresion_booleana_completa:
+    valor_booleano
+    | expresion_booleana
+    | LPAREN expresion_booleana RPAREN
     ;
 
 valor_booleano:
     TRUE
     | FALSE
-    | expresion_booleana
+    ;
+
+expresion_booleana:
+    expresion operador_comparacion expresion
+    | expresion_booleana AND expresion_booleana
+    | expresion_booleana OR expresion_booleana
+    | NOT expresion_booleana
+    | IDENTIFIER IS IDENTIFIER
+    | IDENTIFIER IS NOT IDENTIFIER
     ;
 
 expresion_aritmetica:
@@ -219,22 +233,9 @@ factor:
     | FLOATNUMBER
     | IMAGNUMBER
     | IDENTIFIER
-    | IDENTIFIER LBRACKET expresion_aritmetica RBRACKET
+    | IDENTIFIER LBRACKET expresion RBRACKET
     | llamada_funcion
-    | LPAREN expresion_aritmetica RPAREN
-    ;
-
-expresion_booleana:
-    comparacion
-    | expresion_booleana AND comparacion
-    | expresion_booleana OR comparacion
-    | NOT expresion_booleana
-    | IDENTIFIER IS IDENTIFIER
-    | IDENTIFIER IS NOT IDENTIFIER
-    ;
-
-comparacion:
-    expresion operador_comparacion expresion
+    | LPAREN expresion RPAREN
     ;
 
 operador_comparacion:
