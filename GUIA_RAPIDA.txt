@@ -1,0 +1,232 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║         GUÍA RÁPIDA - LAB03 ANALIZADOR SINTÁCTICO DE PYTHON             ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ COMANDOS ESENCIALES                                                      │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Compilar:
+    $ make
+
+  Ejecutar:
+    $ ./LAB03_Apellido1_Apellido2_Apellido3_Apellido4 archivo.py
+
+  Probar ejemplo sin errores:
+    $ make test1
+
+  Probar ejemplo con errores:
+    $ make test2
+
+  Limpiar archivos generados:
+    $ make clean
+
+  Crear ZIP para entrega:
+    $ make zip
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ ESTRUCTURA DE ARCHIVOS                                                   │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  ARCHIVOS PRINCIPALES:
+  ├── LAB03_Python.l          → Analizador léxico
+  ├── LAB03_Python.y          → Analizador sintáctico
+  └── Makefile                → Compilación automática
+
+  DOCUMENTACIÓN:
+  ├── MANUAL.txt              → Manual completo
+  ├── README.md               → Descripción del proyecto
+  ├── GUIA_RAPIDA.txt         → Este archivo
+  └── INSTRUCCIONES_ENTREGA.txt → Guía de entrega
+
+  PRUEBAS:
+  ├── prueba1.py              → Ejemplo sin errores (enunciado)
+  ├── prueba2.py              → Ejemplo con errores (enunciado)
+  ├── prueba3.py              → Estructuras múltiples
+  ├── prueba4.py              → Errores variados
+  ├── prueba5.py              → Expresiones complejas
+  └── ejecutar_pruebas.sh     → Script de pruebas automáticas
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ INSTALACIÓN DE HERRAMIENTAS                                              │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Ubuntu/Debian:
+    $ sudo apt-get install flex bison gcc make
+
+  Fedora:
+    $ sudo dnf install flex bison gcc make
+
+  macOS:
+    $ brew install flex bison gcc make
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ COMPILACIÓN MANUAL (Si make no funciona)                                 │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Paso 1 - Generar parser:
+    $ bison -d LAB03_Python.y
+
+  Paso 2 - Generar lexer:
+    $ flex LAB03_Python.l
+
+  Paso 3 - Compilar:
+    $ gcc -o LAB03_Python y.tab.c lex.yy.c -lfl
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ INTERPRETACIÓN DE RESULTADOS                                             │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Sin errores (salida.txt):
+    Prueba con el archivo de entrada
+    0 errores
+
+  Con errores (salida.txt):
+    Prueba con el archivo de entrada
+    línea 1 error
+    línea 3 error
+    línea 5 error
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ ESTRUCTURAS PYTHON SOPORTADAS                                            │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  ✓ Asignación:
+      x = 5
+      a, b, c = 1, 2, 3
+
+  ✓ Funciones:
+      def suma(a, b):
+          return a + b
+
+  ✓ Condicionales:
+      if x > 0:
+          print(x)
+      elif x == 0:
+          print("cero")
+      else:
+          print("negativo")
+
+  ✓ Ciclos:
+      for i in range(10):
+          print(i)
+
+      while x < 100:
+          x = x + 1
+
+  ✓ Control:
+      break
+      continue
+      pass
+
+  ✓ Expresiones:
+      resultado = (a + b) * c / 2
+      booleano = x > 5 and y < 10
+      lista = [1, 2, 3]
+
+  ✓ Operadores:
+      +, -, *, /, //, %, **
+      <, >, <=, >=, ==, !=
+      and, or, not
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ ERRORES COMUNES Y SOLUCIONES                                             │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Error: "command not found" (flex/bison)
+  → Instalar herramientas (ver sección de instalación)
+
+  Error: "undefined reference to yywrap"
+  → Compilar con: gcc ... -lfl
+  → O probar con: gcc ... -ll
+
+  Error: "No se puede abrir el archivo"
+  → Verificar que el archivo existe
+  → Usar ruta correcta
+
+  Warning durante compilación
+  → Normal, si genera el ejecutable está bien
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ PREPARACIÓN PARA ENTREGA                                                 │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  1. Renombrar archivos con apellidos:
+     LAB03_Garcia_Lopez_Martinez_Rodriguez.l
+     LAB03_Garcia_Lopez_Martinez_Rodriguez.y
+
+  2. Actualizar Makefile con nombres correctos
+
+  3. Compilar y probar:
+     $ make clean
+     $ make
+     $ make test1
+     $ make test2
+
+  4. Crear ZIP (solo 2 primeros apellidos):
+     $ make zip
+     → Genera: LAB03_Apellido1_Apellido2.zip
+
+  5. Verificar contenido del ZIP
+
+  INCLUIR EN EL ZIP:
+  ✓ Archivos .l y .y (renombrados)
+  ✓ Makefile
+  ✓ MANUAL.txt
+  ✓ Archivos de prueba
+
+  NO INCLUIR:
+  ✗ Archivos generados (.c, .h, .o)
+  ✗ Ejecutable compilado
+  ✗ salida.txt
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ PRUEBAS RÁPIDAS                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Ejecutar todas las pruebas:
+    $ chmod +x ejecutar_pruebas.sh
+    $ ./ejecutar_pruebas.sh
+
+  Crear archivo de prueba personalizado:
+    $ nano mi_prueba.py
+    $ ./LAB03_Python mi_prueba.py
+    $ cat salida.txt
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ INFORMACIÓN DEL LABORATORIO                                              │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Nombre: LAB03 - Análisis Sintáctico
+  Curso: Compiladores
+  Herramientas: Lex/Flex, Yacc/Bison, C
+  Fecha de entrega: Noviembre 8 de 2024
+  Integrantes: 4 estudiantes por grupo
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ AYUDA ADICIONAL                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Manual completo:
+    $ cat MANUAL.txt
+    $ less MANUAL.txt
+
+  Ayuda del Makefile:
+    $ make help
+
+  Ver ejemplos:
+    $ cat prueba1.py
+    $ cat prueba2.py
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ CONTACTOS ÚTILES                                                         │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Para dudas:
+  → Consultar MANUAL.txt (más detallado)
+  → Revisar ejemplos de prueba
+  → Contactar al profesor/asistente
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║  Para más información detallada, consultar MANUAL.txt                    ║
+╚══════════════════════════════════════════════════════════════════════════╝

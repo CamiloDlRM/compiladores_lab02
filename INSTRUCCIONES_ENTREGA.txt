@@ -1,0 +1,263 @@
+==============================================================================
+INSTRUCCIONES DE ENTREGA - LAB03
+Compiladores - Análisis Sintáctico
+==============================================================================
+
+IMPORTANTE: Antes de entregar, seguir estos pasos:
+
+==============================================================================
+PASO 1: RENOMBRAR ARCHIVOS
+==============================================================================
+
+Debes renombrar los archivos principales con los apellidos de los 4
+integrantes del grupo:
+
+Archivos a renombrar:
+---------------------
+1. LAB03_Python.l
+   → LAB03_Apellido1_Apellido2_Apellido3_Apellido4.l
+
+2. LAB03_Python.y
+   → LAB03_Apellido1_Apellido2_Apellido3_Apellido4.y
+
+3. Ejecutable (después de compilar):
+   → LAB03_Apellido1_Apellido2_Apellido3_Apellido4
+
+Ejemplo con apellidos reales:
+-----------------------------
+Si el grupo es: García, López, Martínez, Rodríguez
+
+- LAB03_Garcia_Lopez_Martinez_Rodriguez.l
+- LAB03_Garcia_Lopez_Martinez_Rodriguez.y
+- LAB03_Garcia_Lopez_Martinez_Rodriguez (ejecutable)
+
+==============================================================================
+PASO 2: ACTUALIZAR EL MAKEFILE
+==============================================================================
+
+Editar el archivo Makefile y cambiar la línea:
+
+EXECUTABLE = LAB03_Apellido1_Apellido2_Apellido3_Apellido4
+
+Por:
+
+EXECUTABLE = LAB03_Garcia_Lopez_Martinez_Rodriguez
+
+(usando los apellidos reales del grupo)
+
+También actualizar estas líneas:
+
+LEX_FILE = LAB03_Garcia_Lopez_Martinez_Rodriguez.l
+YACC_FILE = LAB03_Garcia_Lopez_Martinez_Rodriguez.y
+
+==============================================================================
+PASO 3: ACTUALIZAR SCRIPT DE PRUEBAS
+==============================================================================
+
+Editar el archivo ejecutar_pruebas.sh y cambiar:
+
+EJECUTABLE="LAB03_Apellido1_Apellido2_Apellido3_Apellido4"
+
+Por:
+
+EJECUTABLE="LAB03_Garcia_Lopez_Martinez_Rodriguez"
+
+==============================================================================
+PASO 4: COMPILAR Y PROBAR
+==============================================================================
+
+Antes de crear el archivo comprimido, asegurarse de que todo funciona:
+
+1. Limpiar archivos anteriores:
+   make clean
+
+2. Compilar:
+   make
+
+3. Probar con los ejemplos:
+   make test1
+   make test2
+
+4. Verificar que no hay errores
+
+==============================================================================
+PASO 5: CREAR ARCHIVO COMPRIMIDO
+==============================================================================
+
+El archivo debe llamarse:
+-------------------------
+LAB03_Apellido1_Apellido2.zip
+
+IMPORTANTE: Solo los dos primeros apellidos en el nombre del ZIP
+
+Archivos que DEBEN incluirse:
+-----------------------------
+☑ LAB03_Apellido1_Apellido2_Apellido3_Apellido4.l (fuente Lex)
+☑ LAB03_Apellido1_Apellido2_Apellido3_Apellido4.y (fuente Yacc)
+☑ Makefile
+☑ MANUAL.txt
+☑ README.md (opcional pero recomendado)
+☑ prueba1.py
+☑ prueba2.py
+☑ Archivos de prueba adicionales (opcional)
+☑ ejecutar_pruebas.sh (opcional)
+
+Archivos que NO deben incluirse:
+---------------------------------
+✗ lex.yy.c (archivo generado)
+✗ y.tab.c (archivo generado)
+✗ y.tab.h (archivo generado)
+✗ Ejecutable compilado
+✗ salida.txt
+✗ Archivos .o
+
+Opción 1: Usar el Makefile
+---------------------------
+make zip
+
+Esto creará automáticamente:
+LAB03_Apellido1_Apellido2.zip
+
+Opción 2: Manualmente en Linux/macOS
+-------------------------------------
+zip -r LAB03_Garcia_Lopez.zip \
+    LAB03_Garcia_Lopez_Martinez_Rodriguez.l \
+    LAB03_Garcia_Lopez_Martinez_Rodriguez.y \
+    Makefile \
+    MANUAL.txt \
+    README.md \
+    prueba1.py \
+    prueba2.py \
+    prueba3.py \
+    prueba4.py \
+    prueba5.py \
+    ejecutar_pruebas.sh
+
+Opción 3: Desde Windows
+-----------------------
+Usar WinRAR, 7-Zip o el compresor integrado de Windows
+IMPORTANTE: El formato DEBE ser .zip, no .rar, .7z, ni otros
+
+==============================================================================
+PASO 6: VERIFICAR EL ARCHIVO COMPRIMIDO
+==============================================================================
+
+Antes de entregar, descomprimir el archivo en un directorio temporal
+y verificar:
+
+1. Que todos los archivos estén presentes
+2. Que el Makefile compile correctamente
+3. Que las pruebas funcionen
+
+Comandos de verificación:
+------------------------
+unzip LAB03_Garcia_Lopez.zip -d temp_verificacion
+cd temp_verificacion
+make
+make test1
+make test2
+
+==============================================================================
+PASO 7: INFORMACIÓN DEL GRUPO
+==============================================================================
+
+Preparar la siguiente información para la entrega:
+
+Grupo número: ________
+
+Integrantes:
+1. Apellido1 Nombre1 - Código: __________
+2. Apellido2 Nombre2 - Código: __________
+3. Apellido3 Nombre3 - Código: __________
+4. Apellido4 Nombre4 - Código: __________
+
+Fecha de entrega: Noviembre 8 de 2024
+
+==============================================================================
+CHECKLIST FINAL
+==============================================================================
+
+Antes de entregar, verificar:
+
+☐ Archivos renombrados con los 4 apellidos
+☐ Makefile actualizado con los nombres correctos
+☐ Compilación exitosa (make)
+☐ Pruebas funcionando (make test1, make test2)
+☐ Archivo ZIP con nombre correcto (solo 2 primeros apellidos)
+☐ Todos los archivos requeridos incluidos en el ZIP
+☐ No se incluyen archivos generados ni ejecutables
+☐ Manual incluido
+☐ Archivo verificado (descomprimido y probado)
+
+==============================================================================
+CONSEJOS IMPORTANTES
+==============================================================================
+
+1. NO dejar para última hora
+   - Probar con varios días de anticipación
+   - Tener tiempo para resolver problemas
+
+2. Hacer copia de seguridad
+   - Guardar en múltiples lugares
+   - Usar Google Drive, Dropbox, o Git
+
+3. Probar en sistema Linux
+   - El profesor evaluará en Linux
+   - Asegurarse de que funciona en ese entorno
+
+4. Documentar problemas conocidos
+   - Si hay algo que no funciona perfectamente
+   - Documentarlo en el manual o README
+
+5. Comunicación del grupo
+   - Asegurarse de que todos contribuyeron
+   - Revisar el código juntos antes de entregar
+
+==============================================================================
+CRITERIOS DE EVALUACIÓN (Referencia)
+==============================================================================
+
+Probable distribución de puntos:
+
+- Compilación exitosa: 10%
+- Análisis léxico correcto: 20%
+- Análisis sintáctico correcto: 40%
+- Detección de errores: 20%
+- Documentación (manual): 10%
+
+IMPORTANTE: Estos son criterios aproximados. Consultar la rúbrica oficial.
+
+==============================================================================
+PLATAFORMA DE ENTREGA
+==============================================================================
+
+Verificar con el profesor:
+- ¿Dónde se entrega? (Moodle, email, otro)
+- ¿Hora límite exacta?
+- ¿Formato de nombre de archivo es estricto?
+- ¿Se permite re-entrega si hay errores menores?
+
+==============================================================================
+CONTACTO DE EMERGENCIA
+==============================================================================
+
+Si hay problemas técnicos cerca de la fecha de entrega:
+
+1. Contactar al profesor inmediatamente
+2. Tomar screenshots de los errores
+3. Tener evidencia de intento de entrega a tiempo
+4. Documentar los pasos seguidos
+
+==============================================================================
+¡BUENA SUERTE!
+==============================================================================
+
+Recuerden:
+- Trabajar en equipo
+- Probar exhaustivamente
+- Documentar bien
+- Entregar a tiempo
+
+==============================================================================
+FIN DEL DOCUMENTO
+==============================================================================

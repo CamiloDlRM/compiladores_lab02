@@ -1,0 +1,338 @@
+==============================================================================
+MANUAL DE INSTRUCCIONES - ANALIZADOR SINTÁCTICO DE PYTHON
+LAB03 - Compiladores
+==============================================================================
+
+CONTENIDO:
+1. Descripción General
+2. Requisitos del Sistema
+3. Archivos del Proyecto
+4. Instalación
+5. Compilación
+6. Ejecución
+7. Ejemplos de Uso
+8. Interpretación de Resultados
+9. Solución de Problemas
+10. Notas Importantes
+
+==============================================================================
+1. DESCRIPCIÓN GENERAL
+==============================================================================
+
+Este proyecto implementa un analizador sintáctico para un subconjunto del
+lenguaje Python utilizando las herramientas Lex (Flex) y Yacc (Bison).
+
+El analizador:
+- Lee un archivo de código Python
+- Realiza análisis léxico y sintáctico
+- Detecta errores sintácticos
+- Genera un archivo de salida con los resultados
+
+==============================================================================
+2. REQUISITOS DEL SISTEMA
+==============================================================================
+
+Sistema Operativo:
+- Linux (Ubuntu, Debian, Fedora, etc.)
+- macOS con herramientas de desarrollo
+- Windows con WSL (Windows Subsystem for Linux)
+
+Herramientas necesarias:
+- GCC (GNU Compiler Collection) versión 4.8 o superior
+- Flex (Fast Lexical Analyzer) versión 2.5 o superior
+- Bison (GNU Parser Generator) versión 3.0 o superior
+- Make (GNU Make) versión 3.8 o superior
+
+==============================================================================
+3. ARCHIVOS DEL PROYECTO
+==============================================================================
+
+Archivos fuente:
+- LAB03_Python.l         : Especificación del analizador léxico (Lex)
+- LAB03_Python.y         : Especificación del analizador sintáctico (Yacc)
+
+Archivos de configuración:
+- Makefile               : Automatización de compilación y pruebas
+
+Archivos de prueba:
+- prueba1.py            : Ejemplo sin errores sintácticos
+- prueba2.py            : Ejemplo con errores sintácticos
+
+Documentación:
+- MANUAL.txt            : Este archivo
+- README.md             : Descripción breve del proyecto
+
+==============================================================================
+4. INSTALACIÓN
+==============================================================================
+
+4.1 Instalación en Ubuntu/Debian:
+----------------------------------
+Abrir una terminal y ejecutar:
+
+    sudo apt-get update
+    sudo apt-get install flex bison gcc make
+
+4.2 Instalación en Fedora/Red Hat:
+-----------------------------------
+    sudo dnf install flex bison gcc make
+
+4.3 Instalación en macOS:
+--------------------------
+Instalar Homebrew primero (si no está instalado):
+
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+Luego instalar las herramientas:
+
+    brew install flex bison gcc make
+
+4.4 Verificación de la instalación:
+------------------------------------
+Verificar que las herramientas estén instaladas correctamente:
+
+    flex --version
+    bison --version
+    gcc --version
+    make --version
+
+==============================================================================
+5. COMPILACIÓN
+==============================================================================
+
+5.1 Compilación usando Makefile (Recomendado):
+-----------------------------------------------
+
+Método simple:
+    make
+
+Esto generará el ejecutable con el nombre especificado en el Makefile.
+
+5.2 Compilación manual (paso a paso):
+--------------------------------------
+
+Paso 1 - Generar el parser con Bison:
+    bison -d LAB03_Python.y
+
+    Esto genera:
+    - y.tab.c  (código C del parser)
+    - y.tab.h  (archivo de cabecera con definiciones de tokens)
+
+Paso 2 - Generar el lexer con Flex:
+    flex LAB03_Python.l
+
+    Esto genera:
+    - lex.yy.c (código C del lexer)
+
+Paso 3 - Compilar y enlazar:
+    gcc -o LAB03_Apellido1_Apellido2_Apellido3_Apellido4 y.tab.c lex.yy.c -lfl
+
+    Nota: En algunos sistemas puede ser necesario usar -ll en lugar de -lfl
+
+5.3 Verificación de la compilación:
+------------------------------------
+Verificar que el ejecutable se haya creado:
+
+    ls -l LAB03_Apellido1_Apellido2_Apellido3_Apellido4
+
+==============================================================================
+6. EJECUCIÓN
+==============================================================================
+
+6.1 Sintaxis básica:
+--------------------
+    ./LAB03_Apellido1_Apellido2_Apellido3_Apellido4 <archivo_entrada>
+
+Donde:
+- <archivo_entrada> es el archivo Python a analizar
+
+6.2 Ejemplo de ejecución:
+--------------------------
+    ./LAB03_Apellido1_Apellido2_Apellido3_Apellido4 prueba1.py
+
+6.3 Salida del programa:
+------------------------
+El programa genera dos tipos de salida:
+
+a) Salida en consola:
+   - Mensajes informativos sobre el proceso
+   - Número de errores encontrados
+
+b) Archivo salida.txt:
+   - Reporte detallado del análisis
+   - Lista de líneas con errores (si existen)
+
+==============================================================================
+7. EJEMPLOS DE USO
+==============================================================================
+
+7.1 Probar con archivo SIN errores:
+------------------------------------
+    make test1
+
+    O manualmente:
+    ./LAB03_Apellido1_Apellido2_Apellido3_Apellido4 prueba1.py
+    cat salida.txt
+
+Salida esperada en salida.txt:
+    Prueba con el archivo de entrada
+    0 errores
+
+7.2 Probar con archivo CON errores:
+------------------------------------
+    make test2
+
+    O manualmente:
+    ./LAB03_Apellido1_Apellido2_Apellido3_Apellido4 prueba2.py
+    cat salida.txt
+
+Salida esperada en salida.txt:
+    Prueba con el archivo de entrada
+    línea 1 error
+    línea 3 error
+    línea 4 error
+
+7.3 Crear tu propio archivo de prueba:
+---------------------------------------
+
+Ejemplo: Crear archivo test.py con el siguiente contenido:
+
+    def suma(a, b):
+        resultado = a + b
+        return resultado
+
+    x = 5
+    y = 10
+    print(suma(x, y))
+
+Ejecutar:
+    ./LAB03_Apellido1_Apellido2_Apellido3_Apellido4 test.py
+
+==============================================================================
+8. INTERPRETACIÓN DE RESULTADOS
+==============================================================================
+
+8.1 Sin errores:
+----------------
+Si el archivo salida.txt muestra:
+    Prueba con el archivo de entrada
+    0 errores
+
+Significa que el programa es sintácticamente correcto.
+
+8.2 Con errores:
+----------------
+Si el archivo salida.txt muestra:
+    Prueba con el archivo de entrada
+    línea 3 error
+    línea 7 error
+
+Significa que hay errores sintácticos en las líneas 3 y 7.
+
+8.3 Tipos de errores detectados:
+---------------------------------
+- Falta de dos puntos (:) después de def, if, for, while, etc.
+- Paréntesis no balanceados
+- Falta de palabra clave (in, range, etc.)
+- Asignación incorrecta
+- Expresiones mal formadas
+- Y otros errores sintácticos del subconjunto de Python implementado
+
+==============================================================================
+9. SOLUCIÓN DE PROBLEMAS
+==============================================================================
+
+9.1 Error: "command not found" al ejecutar flex o bison
+--------------------------------------------------------
+Solución: Instalar las herramientas según la sección 4.
+
+9.2 Error: "undefined reference to yywrap"
+-------------------------------------------
+Solución: Compilar con la opción -lfl o -ll:
+    gcc -o programa y.tab.c lex.yy.c -lfl
+
+9.3 Error: "No se puede abrir el archivo"
+------------------------------------------
+Solución: Verificar que:
+- El archivo existe en el directorio actual
+- El nombre del archivo es correcto
+- Tiene permisos de lectura
+
+9.4 Advertencias durante la compilación
+----------------------------------------
+Es normal recibir algunas advertencias. Si el ejecutable se genera
+correctamente, puede ignorarlas.
+
+9.5 El programa no detecta todos los errores esperados
+-------------------------------------------------------
+El analizador solo detecta errores SINTÁCTICOS, no errores semánticos
+o lógicos.
+
+==============================================================================
+10. NOTAS IMPORTANTES
+==============================================================================
+
+1. El analizador trabaja con un SUBCONJUNTO de Python, no con todo el
+   lenguaje completo.
+
+2. Estructuras soportadas:
+   - Asignaciones simples y múltiples
+   - Definición de funciones
+   - Condicionales (if, elif, else)
+   - Ciclos (for, while)
+   - Sentencias: pass, break, continue, return, print, import
+   - Expresiones aritméticas y booleanas
+   - Listas y acceso a elementos
+   - Funciones: range(), len()
+
+3. Estructuras NO soportadas:
+   - Clases y objetos
+   - Decoradores
+   - Comprehensions
+   - Generadores
+   - Excepciones (try/except)
+   - Context managers (with)
+   - Muchas funciones built-in
+
+4. IMPORTANTE: El análisis de indentación está simplificado. En Python
+   real, la indentación es crucial, pero este analizador tiene un manejo
+   básico de bloques.
+
+5. Los comentarios (# ...) son ignorados por el analizador.
+
+6. El archivo de salida (salida.txt) se sobrescribe en cada ejecución.
+
+==============================================================================
+COMANDOS RÁPIDOS
+==============================================================================
+
+Compilar:
+    make
+
+Probar ejemplo sin errores:
+    make test1
+
+Probar ejemplo con errores:
+    make test2
+
+Limpiar archivos generados:
+    make clean
+
+Crear ZIP para entrega:
+    make zip
+
+Ver ayuda del Makefile:
+    make help
+
+==============================================================================
+CONTACTO Y SOPORTE
+==============================================================================
+
+Para reportar problemas o solicitar ayuda:
+1. Verificar este manual primero
+2. Revisar los ejemplos incluidos
+3. Consultar con el profesor o asistente del laboratorio
+
+==============================================================================
+FIN DEL MANUAL
+==============================================================================

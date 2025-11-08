@@ -1,0 +1,265 @@
+==============================================================================
+LISTADO COMPLETO DE ARCHIVOS DEL PROYECTO
+LAB03 - Analizador Sintáctico de Python
+==============================================================================
+
+ARCHIVOS PRINCIPALES (OBLIGATORIOS PARA ENTREGA)
+==============================================================================
+
+[1] LAB03_Python.l
+    Descripción: Analizador léxico (Lex/Flex)
+    Tipo: Archivo fuente
+    Obligatorio: SÍ
+    Renombrar: SÍ (con apellidos de los 4 integrantes)
+    Contenido: Definición de tokens, palabras reservadas, operadores
+
+[2] LAB03_Python.y
+    Descripción: Analizador sintáctico (Yacc/Bison)
+    Tipo: Archivo fuente
+    Obligatorio: SÍ
+    Renombrar: SÍ (con apellidos de los 4 integrantes)
+    Contenido: Gramática sintáctica, reglas de producción
+
+[3] Makefile
+    Descripción: Script de compilación automatizada
+    Tipo: Archivo de configuración
+    Obligatorio: SÍ
+    Renombrar: NO
+    Contenido: Reglas para compilar, limpiar, probar
+
+[4] MANUAL.txt
+    Descripción: Manual completo de usuario
+    Tipo: Documentación
+    Obligatorio: SÍ
+    Renombrar: NO
+    Contenido: Instrucciones detalladas de uso
+
+ARCHIVOS DE DOCUMENTACIÓN (RECOMENDADOS)
+==============================================================================
+
+[5] README.md
+    Descripción: Descripción del proyecto en Markdown
+    Tipo: Documentación
+    Obligatorio: NO (pero muy recomendado)
+    Renombrar: NO
+    Contenido: Resumen, características, uso básico
+
+[6] GUIA_RAPIDA.txt
+    Descripción: Referencia rápida de comandos
+    Tipo: Documentación
+    Obligatorio: NO
+    Renombrar: NO
+    Contenido: Comandos esenciales, tips
+
+[7] INSTRUCCIONES_ENTREGA.txt
+    Descripción: Guía para preparar la entrega
+    Tipo: Documentación
+    Obligatorio: NO
+    Renombrar: NO
+    Contenido: Pasos para renombrar, comprimir, entregar
+
+[8] LISTADO_ARCHIVOS.txt
+    Descripción: Este archivo - índice del proyecto
+    Tipo: Documentación
+    Obligatorio: NO
+    Renombrar: NO
+    Contenido: Lista y descripción de todos los archivos
+
+ARCHIVOS DE PRUEBA (OBLIGATORIOS)
+==============================================================================
+
+[9] prueba1.py
+    Descripción: Ejemplo 1 del enunciado (sin errores)
+    Tipo: Archivo de prueba
+    Obligatorio: SÍ
+    Renombrar: NO
+    Contenido: Función eval con bucles anidados
+    Resultado esperado: 0 errores
+
+[10] prueba2.py
+    Descripción: Ejemplo 2 del enunciado (con errores)
+    Tipo: Archivo de prueba
+    Obligatorio: SÍ
+    Renombrar: NO
+    Contenido: Función eval con errores sintácticos
+    Resultado esperado: líneas 1, 3, 4 con error
+
+ARCHIVOS DE PRUEBA ADICIONALES (OPCIONALES)
+==============================================================================
+
+[11] prueba3.py
+    Descripción: Prueba de estructuras múltiples
+    Tipo: Archivo de prueba
+    Obligatorio: NO
+    Renombrar: NO
+    Contenido: Funciones, condicionales, bucles, listas
+    Resultado esperado: 0 errores
+
+[12] prueba4.py
+    Descripción: Prueba de errores variados
+    Tipo: Archivo de prueba
+    Obligatorio: NO
+    Renombrar: NO
+    Contenido: Diversos tipos de errores sintácticos
+    Resultado esperado: múltiples líneas con error
+
+[13] prueba5.py
+    Descripción: Prueba de expresiones complejas
+    Tipo: Archivo de prueba
+    Obligatorio: NO
+    Renombrar: NO
+    Contenido: Operadores, expresiones anidadas, tipos de datos
+    Resultado esperado: 0 errores
+
+SCRIPTS AUXILIARES (OPCIONALES)
+==============================================================================
+
+[14] ejecutar_pruebas.sh
+    Descripción: Script para ejecutar todas las pruebas
+    Tipo: Script shell
+    Obligatorio: NO
+    Renombrar: NO
+    Contenido: Automatización de pruebas
+    Uso: chmod +x ejecutar_pruebas.sh && ./ejecutar_pruebas.sh
+
+ARCHIVOS GENERADOS (NO INCLUIR EN ENTREGA)
+==============================================================================
+
+[X] lex.yy.c
+    Descripción: Código C del lexer generado por Flex
+    Tipo: Archivo generado
+    Incluir en ZIP: NO
+    Nota: Se genera automáticamente al compilar
+
+[X] y.tab.c
+    Descripción: Código C del parser generado por Bison
+    Tipo: Archivo generado
+    Incluir en ZIP: NO
+    Nota: Se genera automáticamente al compilar
+
+[X] y.tab.h
+    Descripción: Header con definiciones de tokens
+    Tipo: Archivo generado
+    Incluir en ZIP: NO
+    Nota: Se genera automáticamente al compilar
+
+[X] LAB03_Apellido1_Apellido2_Apellido3_Apellido4 (ejecutable)
+    Descripción: Programa compilado
+    Tipo: Ejecutable binario
+    Incluir en ZIP: NO
+    Nota: Se genera al compilar
+
+[X] salida.txt
+    Descripción: Archivo de salida del analizador
+    Tipo: Archivo de texto
+    Incluir en ZIP: NO
+    Nota: Se genera al ejecutar el analizador
+
+[X] Archivos .o
+    Descripción: Archivos objeto
+    Tipo: Archivos compilados
+    Incluir en ZIP: NO
+    Nota: Archivos intermedios de compilación
+
+==============================================================================
+RESUMEN PARA ENTREGA
+==============================================================================
+
+ARCHIVOS OBLIGATORIOS A INCLUIR EN EL ZIP:
+-------------------------------------------
+1. LAB03_Apellido1_Apellido2_Apellido3_Apellido4.l (renombrado)
+2. LAB03_Apellido1_Apellido2_Apellido3_Apellido4.y (renombrado)
+3. Makefile (actualizado con nombres correctos)
+4. MANUAL.txt
+5. prueba1.py
+6. prueba2.py
+
+ARCHIVOS RECOMENDADOS A INCLUIR:
+---------------------------------
+7. README.md
+8. GUIA_RAPIDA.txt
+9. prueba3.py
+10. prueba4.py
+11. prueba5.py
+12. ejecutar_pruebas.sh
+
+ARCHIVOS QUE NO SE DEBEN INCLUIR:
+----------------------------------
+× lex.yy.c
+× y.tab.c
+× y.tab.h
+× Ejecutable
+× salida.txt
+× Archivos .o
+× Archivos de respaldo (*~)
+
+==============================================================================
+COMANDO PARA CREAR ZIP CON ARCHIVOS CORRECTOS
+==============================================================================
+
+Opción 1: Usar Makefile
+------------------------
+$ make zip
+
+Opción 2: Manualmente
+---------------------
+$ zip -r LAB03_Apellido1_Apellido2.zip \
+    LAB03_Apellido1_Apellido2_Apellido3_Apellido4.l \
+    LAB03_Apellido1_Apellido2_Apellido3_Apellido4.y \
+    Makefile \
+    MANUAL.txt \
+    README.md \
+    GUIA_RAPIDA.txt \
+    prueba*.py \
+    ejecutar_pruebas.sh
+
+==============================================================================
+VERIFICACIÓN ANTES DE ENTREGAR
+==============================================================================
+
+Checklist:
+□ Archivos .l y .y renombrados con los 4 apellidos
+□ Makefile actualizado con nombres correctos
+□ Manual incluido
+□ Prueba1.py y prueba2.py incluidos
+□ Archivo ZIP nombrado con solo 2 primeros apellidos
+□ No se incluyen archivos generados
+□ Compilación exitosa (make clean && make)
+□ Pruebas funcionan correctamente (make test1 && make test2)
+
+==============================================================================
+TAMAÑO APROXIMADO DE ARCHIVOS
+==============================================================================
+
+Archivos fuente:
+LAB03_Python.l      : ~3-5 KB
+LAB03_Python.y      : ~5-8 KB
+Makefile            : ~2-3 KB
+
+Documentación:
+MANUAL.txt          : ~15-20 KB
+README.md           : ~8-10 KB
+GUIA_RAPIDA.txt     : ~5-7 KB
+
+Pruebas:
+prueba1.py          : ~0.5 KB
+prueba2.py          : ~0.5 KB
+prueba3.py          : ~1-2 KB
+prueba4.py          : ~0.5 KB
+prueba5.py          : ~1 KB
+
+ZIP total aproximado: 40-60 KB (sin archivos generados)
+
+==============================================================================
+NOTAS FINALES
+==============================================================================
+
+1. El nombre del ejecutable debe llevar los 4 apellidos
+2. El archivo ZIP debe llevar solo los 2 primeros apellidos
+3. Probar siempre antes de comprimir
+4. Verificar el ZIP descomprimiéndolo en otro directorio
+5. Entregar antes de la fecha límite
+
+==============================================================================
+FIN DEL LISTADO
+==============================================================================
