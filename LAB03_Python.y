@@ -33,7 +33,11 @@ void registrar_error(int num_linea);
 %token LPAREN RPAREN LBRACKET RBRACKET ASSIGN SEMICOLON COMMA COLON DOT
 %token RSHIFTASSIGN LSHIFTASSIGN PLUSASSIGN MINUSASSIGN MULTASSIGN DIVASSIGN
 %token FLOORDIVASSIGN ANDASSIGN ORASSIGN XORASSIGN POWERASSIGN MODASSIGN
-%token NEWLINE
+%token NEWLINE INDENT DEDENT
+
+%nonassoc LOWER_THAN_ELSE
+%nonassoc ELSE
+%nonassoc ELIF
 
 %left OR
 %left AND
@@ -78,9 +82,13 @@ sentencia_simple:
     | PASS
     | BREAK
     | CONTINUE
-    | PRINT LPAREN RPAREN
-    | PRINT LPAREN lista_expresiones RPAREN
+    | llamada_print
     | IMPORT IDENTIFIER
+    ;
+
+llamada_print:
+    PRINT LPAREN RPAREN
+    | PRINT LPAREN lista_expresiones RPAREN
     ;
 
 sentencia_compuesta:
@@ -132,8 +140,7 @@ parametros:
     ;
 
 bloque:
-    sentencia_simple NEWLINE
-    | sentencias_indentadas
+    INDENT sentencias_indentadas DEDENT
     ;
 
 sentencias_indentadas:
@@ -142,15 +149,15 @@ sentencias_indentadas:
     ;
 
 condicional:
-    IF expresion COLON NEWLINE bloque
+    IF expresion COLON NEWLINE bloque %prec LOWER_THAN_ELSE
     | IF expresion COLON NEWLINE bloque ELSE COLON NEWLINE bloque
-    | IF expresion COLON NEWLINE bloque elifs
-    | IF expresion COLON NEWLINE bloque elifs ELSE COLON NEWLINE bloque
+    | IF expresion COLON NEWLINE bloque elif_lista
+    | IF expresion COLON NEWLINE bloque elif_lista ELSE COLON NEWLINE bloque
     ;
 
-elifs:
+elif_lista:
     ELIF expresion COLON NEWLINE bloque
-    | elifs ELIF expresion COLON NEWLINE bloque
+    | elif_lista ELIF expresion COLON NEWLINE bloque
     ;
 
 ciclo_for:
@@ -170,11 +177,17 @@ secuencia:
 
 expresion:
     expresion_aritmetica
-    | expresion_booleana
+    | valor_booleano
     | STRING
     | lista
-    | TRUE
+    | IDENTIFIER
+    | llamada_funcion
+    ;
+
+valor_booleano:
+    TRUE
     | FALSE
+    | expresion_booleana
     ;
 
 expresion_aritmetica:
@@ -216,15 +229,12 @@ expresion_booleana:
     | expresion_booleana AND comparacion
     | expresion_booleana OR comparacion
     | NOT expresion_booleana
+    | IDENTIFIER IS IDENTIFIER
+    | IDENTIFIER IS NOT IDENTIFIER
     ;
 
 comparacion:
-    expresion_aritmetica operador_comparacion expresion_aritmetica
-    | IDENTIFIER IS IDENTIFIER
-    | IDENTIFIER IS NOT IDENTIFIER
-    | TRUE
-    | FALSE
-    | IDENTIFIER
+    expresion operador_comparacion expresion
     ;
 
 operador_comparacion:
